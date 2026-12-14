@@ -107,8 +107,8 @@ public static class LobbyManager
     {
         orig(self);
 
-        // Only show during runs
-        if (Run.instance is null || PreGameController.instance) return;
+        // Only show during runs with banned stages
+        if (Run.instance is null || PreGameController.instance || BanList.pages.Count == 0) return;
 
         //Add button to the pause screen
         Transform firstButton = self.mainPanel.GetChild(0).GetChild(1);
