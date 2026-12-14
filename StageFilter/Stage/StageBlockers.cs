@@ -65,7 +65,7 @@ public static class StageBlockers
             $"- Is Valid Gamemode: {isValidGamemode}\n" +
             $"- Is Disabled: {stageIsDisabled}");
 #endif
-        return orig(self, sceneDef) && isValidGamemode && !stageIsDisabled;
+        return orig(self, sceneDef) && (isValidGamemode || !stageIsDisabled);
     }
 
     /// <summary>
