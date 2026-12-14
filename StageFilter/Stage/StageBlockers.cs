@@ -36,6 +36,8 @@ public static class StageBlockers
             {
                 bool isValidGamemode = LobbyManager.IsValidGameMode((int)Run.instance.gameModeIndex);
                 bool stageIsDisabled = Run.instance.IsThisStageDisabled(sceneDef);
+
+                if (!isValidGamemode) return result;
 #if DEBUG
                 StageFilter.Logger.LogDebug("\n" +
                     "[Ran SetUpSeerStations]\n" +
@@ -43,7 +45,7 @@ public static class StageBlockers
                     $"- Is Valid Gamemode: {isValidGamemode}\n" +
                     $"- Is Disabled: {stageIsDisabled}");
 #endif
-                return result && isValidGamemode && !stageIsDisabled;
+                return result && !stageIsDisabled;
             });
         }
         else
@@ -58,6 +60,7 @@ public static class StageBlockers
         bool isValidGamemode = LobbyManager.IsValidGameMode((int)self.gameModeIndex);
         bool stageIsDisabled = self.IsThisStageDisabled(sceneDef);
 
+        if (!isValidGamemode) return orig(self, sceneDef);
 #if DEBUG
         StageFilter.Logger.LogDebug("\n" +
             "[Ran CanPickStage]\n" +
@@ -65,7 +68,7 @@ public static class StageBlockers
             $"- Is Valid Gamemode: {isValidGamemode}\n" +
             $"- Is Disabled: {stageIsDisabled}");
 #endif
-        return orig(self, sceneDef) && (isValidGamemode || !stageIsDisabled);
+        return orig(self, sceneDef) && !stageIsDisabled;
     }
 
     /// <summary>
