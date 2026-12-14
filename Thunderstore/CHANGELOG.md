@@ -1,3 +1,8 @@
+## 1.1.1
+
+- Fixed an error that prevented Simulacrum from starting. (Thanks **MonsterHat** for the bug report!)
+- The "Banned stages" button no longer appears in runs without banned stages.
+
 ## 1.1.0
 
 - Addded a simple menu to see the banned stages, replacing chat messages.
